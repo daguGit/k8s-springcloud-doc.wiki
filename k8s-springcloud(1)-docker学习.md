@@ -30,8 +30,7 @@
 
 Docker使用C/S架构，Client通过接口与Server进程通信实现容器的构建，运行和发布，如图：
 
-![img](file:///C:\Users\ADMINI~1\AppData\Local\Temp\msohtmlclip1\01\clip_image002.jpg)
-
+![img](./images/Docker/docker_construct.png)
 ### 2.1.  Host（宿主机）
 
 安装了Docker程序，并运行了Docker daemon的主机。
@@ -47,8 +46,7 @@ Docker使用C/S架构，Client通过接口与Server进程通信实现容器的�
 ​		将软件环境打包好的模板，用来创建容器的，一个镜像可以创建多个容器。
 
  **镜像分层结构：**
-
-![img](file:///C:\Users\ADMINI~1\AppData\Local\Temp\msohtmlclip1\01\clip_image004.jpg)
+![img](./images/Docker/docker_hierarchy_construct.png)
 
  位于下层的镜像称为父镜像(Parent Image)，最底层的称为基础镜像(Base Image)。
 
@@ -369,7 +367,7 @@ Dockerﬁle is nothing but the source code for building Docker images
 - Using docker build users can create an automated build that executes several command-line instructionsin succession
 
 
-![img](file:///C:\Users\ADMINI~1\AppData\Local\Temp\msohtmlclip1\01\clip_image005.jpg)
+![img](./images/Docker/docker_dockerfile.png)
 
 #### 5.2.2. Dockerfile格式
 

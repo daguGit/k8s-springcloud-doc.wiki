@@ -112,7 +112,7 @@ kubectl label node host1 disk=ssd
 查看标签
 kubectl get node --show-labels
 ```
-
+![img](./images/k8s/k8s_label_position.png)
 添加**DNS
 
 ```
