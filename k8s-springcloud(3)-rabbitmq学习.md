@@ -1,6 +1,5 @@
 # RabbitMq 学习笔记
 
-![img](./images/p1.png)
 
 ## 一、消息中间件介绍&为什么要使用消息中间件
 
@@ -10,17 +9,17 @@
 
 那么如果我们还按原来的方式去实现这个需求的话， 那么结果会是这样：
 
-<img src="C:\Users\Administrator\Desktop\md\RabbitMq\p1.png" style="zoom:67%;" />
+![img](./images/p1.png)
 
  
 
 那可能有同学说了， 我们订单系统开辟线程去访问库存系统不就好了吗？
 
-<img src="C:\Users\Administrator\Desktop\md\RabbitMq\p2.png" style="zoom:67%;" />
+![img](./images/p2.png)
 
  使用线程池解决 确实可以， 但是也有他的缺点， 那么 到底怎么来完美解决这个问题呢？
 
-<img src="C:\Users\Administrator\Desktop\md\RabbitMq\p3.png" style="zoom:67%;" />
+![img](./images/p3.png)
 
  
 
@@ -36,7 +35,7 @@
 
 ### 2.1 AMQP
 
- <img src="C:\Users\Administrator\Desktop\md\RabbitMq\p4.png" style="zoom:67%;" />
+ ![img](./images/p4.png)
 
  这里引用百度的一句话 再加以我的理解： AMQP 其实和Http一样 都是一种协议， 只不过 Http是针对网络传输的， 而AMQP是基于消息队列的
 
@@ -149,7 +148,7 @@ http://www.rabbitmq.com/download.html
 
 如何看RabbitMq安装完成了？ 在系统-服务中找到如下即可：
 
-<img src="C:\Users\Administrator\Desktop\md\RabbitMq\p5.png" style="zoom: 80%;" />
+![img](./images/p5.png)
 
  
 
@@ -169,7 +168,7 @@ rabbitmq-plugins enable rabbitmq_management
 
 直接复制这条命令即可 ， 当然 嫌每次都要去目录中去执行的麻烦的话， 可以配置一个环境变量 或者在我们的开始菜单栏中找到这个：
 
-<img src="C:\Users\Administrator\Desktop\md\RabbitMq\p6.png" style="zoom:67%;" />
+![img](./images/p6.png)
 
  
 
@@ -179,7 +178,7 @@ http://127.0.0.1:15672
 
 访问管理页面：
 
-![](C:\Users\Administrator\Desktop\md\RabbitMq\p7.png)
+![](./images/p7.png)
 
 默认账号密码都是 guest 即：
 
@@ -190,7 +189,7 @@ password：guest
 
 登录进去之后会看到如下界面（因为我不小心装了2次RabbitMq 所以这里能看到都重复了， 你们自己那不会重复，然后我们刚刚说了 管理工具和rabbitmq 是两码事 所以端口也就不一样）
 
-<img src="C:\Users\Administrator\Desktop\md\RabbitMq\p8.png" style="zoom: 67%;" />
+![img](./images/p8.png)
 
 
 
@@ -198,17 +197,17 @@ password：guest
 
 首先 点击admin页签， 在下面找到Add User
 
- ![](C:\Users\Administrator\Desktop\md\RabbitMq\p9.png) 
+ ![](./images/p9.png) 
 
 然后输入账号 密码 确认密码 这个Tags其实是一个用户权限标签， 关于他的介绍可以看官方介绍（点旁边那个小问号就好了，我这里直接翻译他的介绍）
 
-![](C:\Users\Administrator\Desktop\md\RabbitMq\p10.png)
+![](./images/p10.png)
 
  
 
-![](C:\Users\Administrator\Desktop\md\RabbitMq\p11.png)
+![](./images/p11.png)
 
-![](C:\Users\Administrator\Desktop\md\RabbitMq\p12.png)
+![](./images/p12.png)
 
  
 
@@ -216,11 +215,11 @@ password：guest
 
 比如说 我刚刚添加了一个jojo角色 !
 
-![](C:\Users\Administrator\Desktop\md\RabbitMq\p13.png)
+![](./images/p13.png)
 
 点击这个jojo可以进去给他添加权限 这个权限可以是 Virtual host 级别的 也可以是交换机级别的 甚至是细化到某一个读写操作 我这里就给他添加一个Virtual host权限 
 
-![](C:\Users\Administrator\Desktop\md\RabbitMq\p14.png)
+![](./images/p14.png)
 
  
 
@@ -531,7 +530,7 @@ public class MyReturnCallback implements RabbitTemplate.ReturnCallback {
 
 这里模拟一个失败的发送 ： 当指定的交换机不能吧消息路由到队列时（没有指定路由建或者指定的路右键没有绑定对应的队列 或者压根就没有绑定队列都会失败） 消息就会发送失败 效果:
 
-![](C:\Users\Administrator\Desktop\md\RabbitMq\p15.png)
+![](./images/p15.png)
 
  
 
@@ -600,7 +599,7 @@ CorrelationData correlationData = new CorrelationData(UUID.randomUUID().toString
 
 效果：
 
- ![](C:\Users\Administrator\Desktop\md\RabbitMq\p16.png)
+ ![](./images/p16.png)
 
 这里会吧我们传入的那个业务id 以及ack（是否发送成功） 以及原因 返回回来 
 
@@ -716,7 +715,7 @@ public enum AcknowledgeMode {
 
 然后调用生产者发送一条消息 我们来看管理页面：
 
-![](C:\Users\Administrator\Desktop\md\RabbitMq\p18.png)
+![](./images/p18.png)
 
 这里能看到 有一条消息在rabbitmq当中 而且状态是ready
 
@@ -724,7 +723,7 @@ public enum AcknowledgeMode {
 
 这里 消费的结果打印就不截图了 还是来看管理页面：
 
- ![](C:\Users\Administrator\Desktop\md\RabbitMq\p19.png)
+ ![](./images/p19.png)
 
 就算我们消费端消费了下次 但是能看到 这条消息还是会在rabbitmq当中 只是他的状态为 unacked 就是未确认
 
@@ -794,7 +793,7 @@ rabbitmq 默认 他会最快 以轮询的机制吧队列所有的消息发送给
 
 
 
- <img src="C:\Users\Administrator\Desktop\md\RabbitMq\p21.png" style="zoom:67%;" />
+ ![img](./images/p21.png)
 
  
 
@@ -836,7 +835,7 @@ rabbitmq考虑到了这个问题提供了解决方案： **死信交换机**(有
 
 
 
- ![](C:\Users\Administrator\Desktop\md\RabbitMq\p22.png)
+ ![](./images/p22.png)
 
  
 
@@ -963,7 +962,7 @@ rabbitmq-plugins enable rabbitmq_management
 
 安装完管理插件之后 如果有装了浏览器的话 比如火狐 可以和windows一样 访问 一下 localhost:15672 可以看到一个熟悉的页面：
 
-<img src="C:\Users\Administrator\Desktop\md\RabbitMq\p23.png" style="zoom:80%;" />
+![img](./images/p23.png)
 
 当然 如果你和我一样 是用虚拟机搭建的linux的话 可以用主机访问一下也是没问题的 
 
@@ -1037,7 +1036,7 @@ rabbitmqctl stopapp rabbitmqctl joincluster rabbit@rabbitmq1 --ram rabbitmqctl s
 
 当执行完操作以后我们来看看效果:
 
- ![](C:\Users\Administrator\Desktop\md\RabbitMq\p26.png)
+ ![](./images/p26.png)
 
  
 
